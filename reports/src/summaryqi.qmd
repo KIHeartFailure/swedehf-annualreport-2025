@@ -43,7 +43,9 @@ summaryqifunchelper <- function(qi) {
 }
 
 stat <- lapply(setdiff(qiinfo$qivar, c("qi_sglt2_ref", "qi_sglt2_mref", "qi_sglt2_pef")), summaryqifunchelper)
-
+qiinfotmp <- qiinfo %>%
+  filter(!qivar %in% c("qi_sglt2_ref", "qi_sglt2_mref", "qi_sglt2_pef"))
+  
 stat2 <- bind_rows(stat)
 
 stat2 <- stat2 %>%
@@ -65,7 +67,7 @@ stat2 <- stat2 %>%
     row = 1:n()
   )
 
-stat2 <- left_join(stat2, qiinfo, by = "qivar")
+stat2 <- left_join(stat2, qiinfotmp, by = "qivar")
 
 stat2$qishortname <- forcats::fct_reorder(stat2$qishortname, stat2$row)
 
@@ -80,7 +82,7 @@ b <- barplot(stat2$percent,
   xlab = "",
   col = stat2$cols,
   border = "white",
-  # names.arg = rep(NA, nrow(qiinfo)),
+  # names.arg = rep(NA, nrow(qiinfotmp)),
   cex.lab = cexmy,
   ylim = c(0, 100),
   las = 2, cex.names = cexmy
@@ -93,11 +95,11 @@ bplace <- b[c(seq(1, length(b), 2))]
 for (i in seq_along(bplace)) {
   lines(
     x = c(bplace[i] - 0.5, bplace[i] + 1.5),
-    y = c(qiinfo$ll[i], qiinfo$ll[i]) * 100, col = global_colslimit[2], lty = 2, lwd = 1
+    y = c(qiinfotmp$ll[i], qiinfotmp$ll[i]) * 100, col = global_colslimit[2], lty = 2, lwd = 1
   )
   lines(
     x = c(bplace[i] - 0.5, bplace[i] + 1.5),
-    y = c(qiinfo$ul[i], qiinfo$ul[i]) * 100, col = global_colslimit[1], lty = 2, lwd = 1
+    y = c(qiinfotmp$ul[i], qiinfotmp$ul[i]) * 100, col = global_colslimit[1], lty = 2, lwd = 1
   )
 }
 
@@ -113,7 +115,7 @@ axis(3,
 
 axis(1,
   at = bplace + 0.5,
-  labels = setdiff(qiinfo$qishortname, c("SGLT2i (HFrEF)", "SGLT2i (HFmrEF)", "SGLT2i (HFpEF)")),
+  labels = qiinfotmp$qishortname,
   line = -0.5, tick = FALSE, cex.axis = cexmy, gap.axis = -10000000, las = 2
 )
 

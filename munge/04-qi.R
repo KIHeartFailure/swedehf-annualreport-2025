@@ -75,7 +75,6 @@ rsdata <- rsdata %>%
       QRS_WIDTHimp > 130 & LEFT_BRANCH_BLOCKimp == "YES" ~ 0,
       TRUE ~ NA_real_
     ),
-
     # icd
     qi_icd = case_when(
       is.na(efcrt_catimp) | efcrt_catimp != "<40/<=35" ~ NA_real_,
@@ -96,7 +95,7 @@ rsdata <- rsdata %>%
 # uppföljningar 3 mån
 
 follow <- rsdata %>%
-  filter(ttype == "1-80 days follow-up") %>%
+  filter(ttype == "1-180 days follow-up") %>%
   mutate(followup = 1) %>%
   select(patientreference, followup)
 
@@ -233,20 +232,20 @@ qiinfo <- qiinfo %>%
       qivar == "qi_ntprobnp" ~ "Index",
       qivar == "qi_nyha" ~ "Index",
       qivar == "qi_qol" ~ "Index",
-      qivar == "qi_tf" ~ "1-80 days follow-up",
-      qivar == "qi_ras" ~ "1-80 days follow-up",
-      qivar == "qi_arni" ~ "1-80 days follow-up",
-      qivar == "qi_bbl" ~ "1-80 days follow-up",
-      qivar == "qi_mra" ~ "1-80 days follow-up",
-      qivar == "qi_4" ~ "1-80 days follow-up",
-      qivar == "qi_sglt2" ~ "1-80 days follow-up",
-      qivar == "qi_sglt2_ref" ~ "1-80 days follow-up",
-      qivar == "qi_sglt2_mref" ~ "1-80 days follow-up",
-      qivar == "qi_sglt2_pef" ~ "1-80 days follow-up",
+      qivar == "qi_tf" ~ "1-180 days follow-up",
+      qivar == "qi_ras" ~ "1-180 days follow-up",
+      qivar == "qi_arni" ~ "1-180 days follow-up",
+      qivar == "qi_bbl" ~ "1-180 days follow-up",
+      qivar == "qi_mra" ~ "1-180 days follow-up",
+      qivar == "qi_4" ~ "1-180 days follow-up",
+      qivar == "qi_sglt2" ~ "1-180 days follow-up",
+      qivar == "qi_sglt2_ref" ~ "1-180 days follow-up",
+      qivar == "qi_sglt2_mref" ~ "1-180 days follow-up",
+      qivar == "qi_sglt2_pef" ~ "1-180 days follow-up",
       qivar == "qi_followreg3m" ~ "Index",
-      qivar == "qi_crt" ~ "1-80 days follow-up",
-      qivar == "qi_icd" ~ "1-80 days follow-up",
-      qivar == "qi_fys" ~ "1-80 days follow-up",
+      qivar == "qi_crt" ~ "1-180 days follow-up",
+      qivar == "qi_icd" ~ "1-180 days follow-up",
+      qivar == "qi_fys" ~ "1-180 days follow-up",
     ),
     qino = case_when(
       qivar == "qi_lvef" ~ 1,

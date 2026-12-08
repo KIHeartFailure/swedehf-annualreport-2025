@@ -3,7 +3,7 @@ date: "Skapad: `r Sys.Date()`"
 cover: static/logo.png
 editor: source
 execute: 
-  cache: true
+  cache: false
 format:
   pdf:
     documentclass: scrartcl
@@ -63,7 +63,7 @@ The information presented is based on data reported in SwedeHF until 14th of Jan
 
 The presentation is based on the date of the patients visit/admission.
 
-Index is defined as the first time a patient is registered in SwedeHF, not necessarily with newly diagnosed heart failure. For the follow-up at 1-180 days after index the mean time from index was `r formatC(mean(rsdata %>% filter(ttype == "1-80 days follow-up", indexyear == global_year) %>% pull(diff_timeadmission), na.rm = T) / 30.5, format = "f", digits = 1, decimal.mark = ".")` months during `r global_year`. 
+Index is defined as the first time a patient is registered in SwedeHF, not necessarily with newly diagnosed heart failure. For the follow-up at 1-180 days after index the mean time from index was `r formatC(mean(rsdata %>% filter(ttype == "1-180 days follow-up", indexyear == global_year) %>% pull(diff_timeadmission), na.rm = T) / 30.5, format = "f", digits = 1, decimal.mark = ".")` months during `r global_year`. 
 
 Yearly follow-up is divided into 1 year follow-up (from 6 months until 1.5 years after index), and 2+ years follow-up (from 1.5 years after index). The mean time from index until 1 year follow-up is 
 `r formatC(mean(rsdata %>% filter(ttype == "1 year follow-up", indexyear == global_year) %>% pull(diff_timeadmission), na.rm = T) / 365.25, format = "f", digits = 1, decimal.mark = ".")` years and for 2+ years follow-up
@@ -152,9 +152,9 @@ Index
 :::
 :::{#fig-desk2}
 ```{r}
-piefunc(var = "vtype", type = c("1-80 days follow-up"))
+piefunc(var = "vtype", type = c("1-180 days follow-up"))
 ```
-1-80 days follow-up
+1-180 days follow-up
 :::
 :::{#fig-desk3}
 ```{r}
@@ -184,7 +184,7 @@ At index
 ```{r}
 #| fig-height: 8
 #| fig-width: 7
-barfunc(var = "vtype", type = c("Index", "1-80 days follow-up", "1 year follow-up", "2+ year follow-up"))
+barfunc(var = "vtype", type = c("Index", "1-180 days follow-up", "1 year follow-up", "2+ year follow-up"))
 ```
 All registrations
 :::
@@ -358,7 +358,7 @@ startyeartmp <- global_year - 7
 
 **Denominator:** All patients with a registration.
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}
 
@@ -389,7 +389,7 @@ where ACEI/ARB/ARNI, beta-blockers, MRA and SGLT2 inhibitors have been prescribe
 where information on the prescription of ACEI/ARB/ARNI, Beta-blockers, MRA and SGLT2 inhibitors 
 has been documented. If LVEF is missing, last observation is carried forward. 
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}
 
@@ -420,7 +420,7 @@ where ACE inhibitors, ARBs or ARNIs has been prescribed.
 where information on the prescription of ACE inhibitors, ARBs 
 and ARNIs has been documented. If LVEF is missing, last observation is carried forward. 
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}
 
@@ -450,7 +450,7 @@ where ARNIs have been prescribed.
 **Denominator:** Patients with LVEF < 40% (prior to October 2025)/LVEF $\le$ 40% (from October 2025), who are alive at discharge and 
 where information on the prescription of ARNIs has been documented. If LVEF is missing, last observation is carried forward. 
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}
 
@@ -480,7 +480,7 @@ where beta-blockers have been prescribed.
 **Denominator:** Patients where LVEF < 40% (prior to October 2025)/LVEF $\le$ 40% (from October 2025), who are alive at discharge 
 and where the prescription of beta-blockers has been documented. If LVEF is missing, last observation is carried forward. 
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}
 
@@ -510,7 +510,7 @@ where MRA has been prescribed.
 **Denominator:** Patients where LVEF < 40% (prior to October 2025)/LVEF $\le$ 40% (from October 2025), who are alive at discharge and 
 where information on the prescription of MRA has been documented. If LVEF is missing, last observation is carried forward. 
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}
 
@@ -539,7 +539,7 @@ startyeartmp <- 2021
 **Denominator:** Patients who are alive at discharge and where 
 information on the prescription of SGLT2 inhibitors has been documented. 
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}
 
@@ -569,7 +569,7 @@ where SGLT2 inhibitors have been prescribed.
 **Denominator:** Patients where LVEF < 40% (prior to October 2025)/LVEF $\le$ 40% (from October 2025), who are alive at discharge and where 
 information on the prescription of SGLT2 inhibitors has been documented. If LVEF is missing, last observation is carried forward. 
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}
 
@@ -599,7 +599,7 @@ where SGLT2 inhibitors have been prescribed.
 **Denominator:** Patients where LVEF 40% (prior to October 2025)/41% (from October 2025)-49%, who are alive at discharge and where 
 information on the prescription of SGLT2 inhibitors has been documented. If LVEF is missing, last observation is carried forward. 
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}
 
@@ -629,7 +629,7 @@ where SGLT2 inhibitors have been prescribed.
 **Denominator:** Patients where LVEF $\geq$ 50%, who are alive at discharge and where 
 information on the prescription of SGLT2 inhibitors has been documented. If LVEF is missing, last observation is carried forward. 
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}
 
@@ -664,7 +664,7 @@ includes patients with CRT implanted, regardless of QRS duration and LBBB values
 if these are documented, which means that the proportion with CRT can be 
 overestimated. If LVEF, QRS duration or LBBB are missing, last observation is carried forward. 
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}
 
@@ -693,7 +693,7 @@ or < 40% (prior to October 2025)/$\le$ 40% (from October 2025) (semiquantitative
 
 **Denominator:** Patients with LVEF $\leq$ 35% (LVEF as a percentage documented) or < 40% (prior to October 2025)/$\le$ 40% (from October 2025) (semiquantitative LVEF documented) and where information about device has been documented. If LVEF is missing, last observation is carried forward. 
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}
 
@@ -722,6 +722,6 @@ startyeartmp <- global_year - 7
 **Denominator:** Patients where information about participation in organized 
 physical exercise for HF has been documented. 
 
-*The quality indicator is defined at the 1-80 days follow-up.*
+*The quality indicator is defined at the 1-180 days follow-up.*
 
 {{< include src/qifu.qmd >}}

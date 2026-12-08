@@ -48,9 +48,9 @@ Index
 ```{r}
 #| fig-height: 8
 #| fig-width: 7
-qifunc(type = "1-80 days follow-up", unit = "region")
+qifunc(type = "1-180 days follow-up", unit = "region")
 ```     
-1-80 days follow-up
+1-180 days follow-up
 :::
 ::: {#fig-region3}
 ```{r}
@@ -85,9 +85,9 @@ Index
 ```{r}
 #| fig-height: 8
 #| fig-width: 7
-qifunc(type = "1-80 days follow-up")
+qifunc(type = "1-180 days follow-up")
 ```     
-1-80 days follow-up
+1-180 days follow-up
 :::
 ::: {#fig-centre3}
 ```{r}
